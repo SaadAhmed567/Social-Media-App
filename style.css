@@ -1,0 +1,385 @@
+/* ---------- Variables & Themes ---------- */
+:root{
+  --bg-color:#ffffff;
+  --text-color:#222;
+  --card-bg:#f8f9fb;
+  --border-color:#e6e9ee;
+  --primary:#007bff;
+  --secondary:#6c757d;
+  --accent:#28a745;
+  --error:#dc3545;
+  --shadow:0 6px 20px rgba(0,0,0,0.08);
+  --transition:all .22s ease;
+}
+[data-theme="dark"]{
+  --bg-color:#0f1113;
+  --text-color:#eaeaea;
+  --card-bg:#121316;
+  --border-color:#252729;
+  --primary:#9b7cff;
+  --secondary:#8be3d8;
+  --accent:#4caf50;
+  --error:#ff6b6b;
+  --shadow:0 6px 20px rgba(0,0,0,0.6);
+}
+
+/* ---------- Reset & Body ---------- */
+*{ box-sizing:border-box; margin:0; padding:0; outline:none; }
+html,body{ height:100%; }
+body{
+  font-family:Inter, system-ui, -apple-system, sans-serif;
+  background:var(--bg-color);
+  color:var(--text-color);
+  display:flex;
+  align-items:flex-start;
+  justify-content:center;
+  padding:20px;
+  transition:var(--transition);
+}
+
+/* ---------- App Container ---------- */
+#app{
+  width:100%;
+  max-width:1200px;
+  background:transparent;
+  display:flex;
+  gap:20px;
+  align-items:flex-start;
+}
+
+/* ---------- SHARED CARD STYLES ---------- */
+.card {
+  background:var(--card-bg);
+  border-radius:14px;
+  box-shadow:var(--shadow);
+  border:1px solid var(--border-color);
+  padding:18px;
+}
+
+/* ---------- AUTH VIEW ---------- */
+#auth-view{
+  width:100%;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  min-height:70vh;
+  padding:20px;
+}
+.auth-container{
+  width:100%;
+  max-width:400px;
+  text-align:center;
+}
+.auth-form h2{ color:var(--primary); margin-bottom:8px; }
+.auth-form p{ color:var(--secondary); margin-bottom:14px; }
+.auth-form input{
+  width:100%;
+  padding:12px;
+  margin-bottom:12px;
+  border-radius:8px;
+  border:1px solid var(--border-color);
+  background:var(--bg-color);
+  color:var(--text-color);
+}
+.auth-form button{
+  width:100%;
+  padding:12px;
+  border-radius:8px;
+  border:none;
+  background:var(--primary);
+  color:#fff;
+  cursor:pointer;
+  font-weight:600;
+}
+.switch-link{ margin-top:12px; font-size:14px; }
+.error-msg{ color:var(--error); margin-top:6px; font-weight:600; font-size:14px; }
+
+/* ---------- FEED LAYOUT ---------- */
+/* Replaces the inline styles in index.html */
+.app-layout {
+  display: flex;
+  gap: 18px;
+  margin-top: 12px;
+  align-items: flex-start;
+  width: 100%;
+}
+
+.main-column {
+  flex:1;
+  min-width:0; /* Prevents flex items from overflowing */
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+}
+
+.sidebar-column {
+  width:300px;
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+  flex-shrink: 0;
+}
+
+/* ---------- Header ---------- */
+header.app-header{
+  width:100%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:14px;
+  margin-bottom:8px;
+  flex-wrap: wrap; /* Allows wrapping on mobile */
+}
+header.app-header h1{ font-size:22px; color:var(--primary); margin-right: auto; }
+.header-actions{ display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+.header-actions input{
+  padding:8px 12px;
+  border-radius:999px;
+  border:1px solid var(--border-color);
+  background:var(--bg-color);
+  color:var(--text-color);
+  width: 200px;
+}
+.icon-btn{
+  background:transparent;
+  border:none;
+  color:var(--text-color);
+  font-size:18px;
+  padding:8px;
+  border-radius:50%;
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  transition:0.2s;
+}
+.icon-btn:hover{ background:var(--border-color); }
+
+/* ---------- Stories ---------- */
+.stories {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:12px;
+  overflow-x:auto; /* Horizontal scroll */
+  white-space: nowrap;
+  -webkit-overflow-scrolling: touch;
+}
+.story, .add-story {
+  min-width:56px;
+  width:56px;
+  height:56px;
+  border-radius:16px;
+  background:var(--primary);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:#fff;
+  font-weight:700;
+  cursor:pointer;
+  flex-shrink: 0;
+}
+.add-story { background:var(--accent); font-size:24px; }
+
+/* ---------- Post Input ---------- */
+.post-input { padding:14px; }
+.post-input textarea{
+  width:100%;
+  min-height:80px;
+  padding:12px;
+  border-radius:12px;
+  border:1px solid var(--border-color);
+  resize:vertical;
+  background:var(--bg-color);
+  color:var(--text-color);
+  font-family:inherit;
+}
+.row{
+  display:flex;
+  gap:10px;
+  align-items:center;
+  margin-top:10px;
+  flex-wrap:wrap;
+}
+.row input[type="text"], .row select{
+  padding:8px 12px;
+  border-radius:8px;
+  border:1px solid var(--border-color);
+  background:var(--bg-color);
+  color:var(--text-color);
+  flex: 1; /* Grow to fill space */
+}
+.file-upload label{
+  padding:8px 12px;
+  border-radius:8px;
+  background:var(--secondary);
+  color:#fff;
+  cursor:pointer;
+  font-size:14px;
+  display:inline-block;
+}
+.post-btn{
+  margin-top:0;
+  margin-left:auto;
+  padding:10px 20px;
+  border-radius:8px;
+  border:none;
+  background:var(--primary);
+  color:#fff;
+  cursor:pointer;
+  font-weight:600;
+}
+
+/* ---------- Sort ---------- */
+.sort{ display:flex; gap:10px; margin:8px 0; overflow-x: auto; }
+.sort span{ cursor:pointer; padding:6px 12px; border-radius:20px; font-size:14px; white-space:nowrap; }
+.sort .active{ background:var(--primary); color:#fff; }
+
+/* ---------- Posts ---------- */
+.posts-list{ display:flex; flex-direction:column; gap:16px; }
+.post-card{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+.post-header{ display:flex; align-items:center; gap:12px; }
+.avatar{
+  width:42px;
+  height:42px;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:var(--primary);
+  color:#fff;
+  font-weight:700;
+  flex-shrink:0;
+}
+.post-content p{ white-space:pre-wrap; line-height:1.5; word-break: break-word; }
+.post-image{
+  width:100%;
+  max-height:500px;
+  object-fit:cover;
+  border-radius:12px;
+  margin-top:8px;
+}
+.post-actions{ display:flex; gap:16px; align-items:center; margin-top:8px; flex-wrap:wrap; }
+.action{ cursor:pointer; display:flex; align-items:center; gap:6px; padding:6px 10px; border-radius:8px; transition:0.2s; }
+.action:hover{ background:var(--bg-color); }
+.liked{ color:var(--error); }
+.post-footer{ display:flex; justify-content:space-between; margin-top:10px; font-size:13px; color:var(--secondary); flex-wrap:wrap; gap:5px; }
+
+/* ---------- Sidebar Items ---------- */
+.trend{
+  padding:10px;
+  border-radius:8px;
+  border:1px solid var(--border-color);
+  margin-bottom:8px;
+  cursor:pointer;
+  background:var(--bg-color);
+  transition:0.2s;
+}
+.trend:hover{ transform:translateX(4px); border-color:var(--primary); }
+
+/* ---------- Modals ---------- */
+.modal {
+  position:fixed;
+  left:0;
+  top:0;
+  width:100%;
+  height:100%;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  background:rgba(0,0,0,0.6);
+  z-index:9999;
+  padding:15px; /* Padding for mobile safety */
+}
+.modal .modal-content{
+  width:100%;
+  max-width:500px; /* Max width for desktop */
+  max-height:90vh;
+  overflow-y:auto;
+}
+
+/* =========================================
+   RESPONSIVE MEDIA QUERIES
+   ========================================= */
+
+/* Tablet & Mobile Breakpoint (Max width 880px) */
+@media (max-width: 880px){
+  body {
+    padding: 10px; /* Reduce body padding */
+  }
+  
+  /* Stack the layout */
+  .app-layout{
+    flex-direction:column;
+  }
+  
+  /* Sidebar takes full width and moves to bottom or top */
+  .sidebar-column{
+    width:100%;
+    order: 2; /* Move sidebar below feed on mobile */
+  }
+  
+  .main-column {
+    width: 100%;
+  }
+
+  /* Header adjustments */
+  .header-actions {
+    width: 100%;
+    justify-content: space-between;
+    margin-top: 10px;
+  }
+  
+  .header-actions input {
+    order: 10; /* Move search bar to bottom of header */
+    width: 100%;
+    margin-top: 10px;
+  }
+}
+
+/* Small Mobile Breakpoint (Max width 480px) */
+@media (max-width: 480px){
+  /* Adjust Post Inputs */
+  .post-input .row {
+    flex-direction: column;
+    align-items: stretch; /* Stretch inputs to full width */
+  }
+  
+  .post-input .row input, 
+  .post-input .row select, 
+  .post-input .row .file-upload,
+  .post-input .post-btn {
+    width: 100%;
+    margin-top: 5px;
+  }
+  
+  .file-upload {
+    text-align: center;
+    border: 1px dashed var(--border-color);
+    padding: 10px;
+    border-radius: 8px;
+  }
+
+  /* Post Actions */
+  .post-actions {
+    justify-content: space-between;
+  }
+  .action {
+    padding: 6px;
+    font-size: 14px;
+  }
+  
+  /* Hide text in post actions to save space if needed, or keep small */
+  .action span {
+    font-size: 12px;
+  }
+  
+  /* Header Title */
+  header.app-header h1 {
+    font-size: 18px;
+  }
+}

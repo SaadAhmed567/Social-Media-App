@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>SocialSphere - Connect & Share (Fixed)</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"/>
+</head>
+<body>
+  <div id="app">
+
+    <!-- AUTH VIEW -->
+    <div id="auth-view" class="card" style="display:flex;">
+      <div class="auth-container">
+        <div id="login-form" class="auth-form">
+          <h2>Welcome Back</h2>
+          <p>Sign in to your account</p>
+          <input id="login-email" type="email" placeholder="Email" aria-label="Email">
+          <input id="login-password" type="password" placeholder="Password" aria-label="Password">
+          <button onclick="handleLogin()">Sign In</button>
+          <p class="switch-link">Don't have an account? <a href="#" onclick="showSignup(event)">Sign up</a></p>
+          <p id="login-error" class="error-msg"></p>
+        </div>
+
+        <div id="signup-form" class="auth-form" style="display:none">
+          <h2>Create Account</h2>
+          <p>Join the community</p>
+          <input id="signup-username" type="text" placeholder="Username" aria-label="Username">
+          <input id="signup-email" type="email" placeholder="Email" aria-label="Email">
+          <input id="signup-password" type="password" placeholder="Password" aria-label="Password">
+          <button onclick="handleSignup()">Create Account</button>
+          <p class="switch-link">Already have an account? <a href="#" onclick="showLogin(event)">Sign in</a></p>
+          <p id="signup-error" class="error-msg"></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- FEED (hidden initially) -->
+    <div id="feed-view" style="display:none; width:100%">
+
+      <!-- Header -->
+      <div class="flex-between app-header">
+        <h1>Social Media App</h1>
+        
+<div class="header-actions">
+  <input id="search-input" type="text" placeholder="Search users/posts..." aria-label="Search">
+  
+  <span id="header-welcome" style="font-weight:600; font-size:14px; color:var(--primary); margin:0 5px;"></span>
+  
+  <button id="theme-toggle" class="icon-btn" title="Toggle theme" onclick="toggleTheme()"><i class="fas fa-sun"></i></button>
+  <button class="icon-btn" title="Notifications" onclick="openNotifications()"><i class="fas fa-bell"></i> <span id="notif-badge" class="muted" style="margin-left:6px">0</span></button>
+  <button class="icon-btn" title="Messages" onclick="openMessages()"><i class="fas fa-envelope"></i> <span id="msg-badge" class="muted" style="margin-left:6px">0</span></button>
+  <button class="icon-btn" title="Profile" onclick="openProfile()"><i class="fas fa-user"></i></button>
+  <button class="icon-btn" title="Logout" onclick="handleLogout()" style="color:var(--error)"><i class="fas fa-sign-out-alt"></i></button>
+</div>
+
+<div id="add-story-modal" class="modal" aria-hidden="true">
+  <div class="modal-content card">
+    <h2>Add to Story</h2>
+    <p class="muted" style="margin-bottom:10px">Stories disappear after 24 hours.</p>
+    <input id="story-image-url" type="text" placeholder="Image URL (e.g. https://...)" style="width:100%; padding:10px; border-radius:8px; border:1px solid var(--border-color)">
+    <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px;">
+      <button class="post-btn" onclick="saveStory()">Share</button>
+      <button class="icon-btn" onclick="closeStoryModal()">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<div id="view-story-modal" class="modal" aria-hidden="true" onclick="closeViewStory()">
+  <div class="modal-content card" style="background:transparent; border:none; box-shadow:none; text-align:center;" onclick="event.stopPropagation()">
+    <img id="view-story-img" src="" style="max-width:100%; max-height:80vh; border-radius:12px; border:2px solid #fff; box-shadow:0 10px 30px rgba(0,0,0,0.5);">
+    <div style="margin-top:10px;">
+      <button class="post-btn" onclick="closeViewStory()">Close</button>
+    </div>
+  </div>
+</div>
+      <!-- Columns -->
+      <!-- <div style="display:flex; gap:18px; margin-top:12px; align-items:flex-start;"> -->
+        <div class="app-layout"></div>
+
+        <!-- MAIN -->
+        <div class="main-column">
+
+          <!-- Stories -->
+          <div class="card stories">
+            <div style="display:flex;flex-direction:column;">
+              <div class="muted">Your Stories</div>
+            </div>
+            <div id="stories-list" style="display:flex;gap:10px;margin-left:8px;flex:1"></div>
+            <button class="add-story" title="Add story" onclick="addStory()">+</button>
+          </div>
+
+          <!-- Post Input -->
+          <div class="card post-input">
+            <textarea id="new-post-content" placeholder="What's on your mind?" aria-label="Post content"></textarea>
+
+            <div class="row">
+              <input id="post-image-url" type="text" placeholder="Image URL (optional)">
+              <div class="file-upload">
+                <label for="post-image-file">Upload</label>
+                <input id="post-image-file" type="file" accept="image/*" style="display:none">
+                <span id="file-name" class="file-name"></span>
+              </div>
+              <select id="post-privacy">
+                <option value="public">Public</option>
+                <option value="friends">Friends Only</option>
+              </select>
+            </div>
+
+            <div class="row" style="margin-top:8px;">
+              <div class="emoji-panel" aria-hidden="true">
+                <button class="icon-btn" onclick="insertEmoji('😊')">😊</button>
+                <button class="icon-btn" onclick="insertEmoji('😂')">😂</button>
+                <button class="icon-btn" onclick="insertEmoji('👍')">👍</button>
+                <button class="icon-btn" onclick="insertEmoji('❤️')">❤️</button>
+                <button class="icon-btn" onclick="insertEmoji('🔥')">🔥</button>
+              </div>
+              <button class="post-btn" onclick="submitPost()">Post</button>
+            </div>
+          </div>
+
+          <!-- Sort -->
+          <div class="card" style="display:flex;align-items:center;justify-content:space-between">
+            <div class="sort" aria-hidden="true">
+              <span id="sort-latest" class="active" onclick="sortPosts('latest')">Latest</span>
+              <span id="sort-oldest" onclick="sortPosts('oldest')">Oldest</span>
+              <span id="sort-popular" onclick="sortPosts('popular')">Popular</span>
+            </div>
+            <div class="muted">Logged in as: <strong id="current-user" style="margin-left:6px"></strong></div>
+          </div>
+
+          <!-- Posts -->
+          <div id="posts-wrapper" class="posts-list">
+            <!-- posts will be injected here -->
+          </div>
+
+        </div>
+
+        <!-- SIDEBAR -->
+        <div class="sidebar-column">
+          <div class="card">
+            <h3>Trending Hashtags</h3>
+            <div id="trends-list"></div>
+          </div>
+
+          <div class="card">
+            <h3>About</h3>
+            <p class="muted">This fixed build adds like/comment/edit/delete, centers posts, cleans layout, and improves storage handling.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- Edit Modal -->
+  <div id="edit-modal" class="modal" aria-hidden="true">
+    <div class="modal-content card">
+      <h2>Edit Post</h2>
+      <textarea id="edit-post-content" placeholder="Edit content"></textarea>
+      <input id="edit-post-image-url" type="text" placeholder="Image URL">
+      <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:8px;">
+        <button class="post-btn" onclick="saveEditedPost()">Save</button>
+        <button class="icon-btn" onclick="closeEditModal()">Cancel</button>
+      </div>
+      <p id="edit-error" class="error-msg"></p>
+    </div>
+  </div>
+
+  <!-- Comments Modal -->
+  <div id="comments-modal" class="modal" aria-hidden="true">
+    <div class="modal-content card">
+      <h2>Comments</h2>
+      <div id="comments-list" style="max-height:350px; overflow:auto"></div>
+      <textarea id="new-comment-content" placeholder="Add a comment..." style="margin-top:8px"></textarea>
+      <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:8px;">
+        <button class="post-btn" onclick="submitComment()">Comment</button>
+        <button class="icon-btn" onclick="closeCommentsModal()">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Notifications / Messages / Profile basic modals (simple placeholders) -->
+  <div id="notifications-modal" class="modal"><div class="modal-content card"><h2>Notifications</h2><div id="notifications-list"></div><div style="display:flex;justify-content:flex-end;margin-top:8px;"><button class="icon-btn" onclick="closeNotifications()">Close</button></div></div></div>
+  <div id="messages-modal" class="modal"><div class="modal-content card"><h2>Messages</h2><div id="chats-list"></div><div style="display:flex;justify-content:flex-end;margin-top:8px;"><button class="icon-btn" onclick="closeMessages()">Close</button></div></div></div>
+  <div id="profile-modal" class="modal"><div class="modal-content card"><h2>Profile</h2><label>Username</label><input id="edit-username"/><label>Bio</label><textarea id="edit-bio"></textarea><div style="display:flex;gap:8px;justify-content:flex-end;margin-top:8px;"><button class="post-btn" onclick="saveProfileChanges()">Save</button><button class="icon-btn" onclick="closeProfile()">Close</button></div></div></div>
+
+  <!-- Toast container (we will create toasts dynamically) -->
+  <script src="script.js"></script>
+</body>
+</html>
